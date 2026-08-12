@@ -1,0 +1,46 @@
+from sqlalchemy import Column, Integer, String, Boolean, DateTime, ForeignKey, Text
+from sqlalchemy.orm import relationship
+from sqlalchemy.sql import func
+from app.db.session import Base
+
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    email = Column(String(255), unique=True, index=True, nullable=False)
+    hashed_password = Column(String(255), nullable=False)
+    is_active = Column(Boolean, default=True)
+    is_admin = Column(Boolean, default=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), onupdate=func.now())
+
+    # Relationships
+    profile = relationship("Profile", back_populates="user", uselist=False, cascade="all, delete-orphan")
+    interviews = relationship("Interview", back_populates="user", cascade="all, delete-orphan")
+    mentor_chats = relationship("MentorChat", back_populates="user", cascade="all, delete-orphan")
+    achievements = relationship("UserAchievement", back_populates="user", cascade="all, delete-orphan")
+
+class Profile(Base):
+    __tablename__ = "profiles"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), unique=True, nullable=False)
+    first_name = Column(String(100), nullable=True)
+    last_name = Column(String(100), nullable=True)
+    avatar_url = Column(String(500), nullable=True)
+    
+    # Career Preferences
+    role_preference = Column(String(100), nullable=True)      # e.g., "Full Stack", "AI/ML"
+    experience_level = Column(String(50), nullable=True)       # e.g., "Entry", "Mid", "Senior"
+    target_company = Column(String(100), nullable=True)       # e.g., "Google", "Amazon"
+    resume_text = Column(Text, nullable=True)                  # Stored resume text after parsing
+    resume_score = Column(Integer, nullable=True)              # ATS Score
+    
+    # Gamification details
+    streak_count = Column(Integer, default=0)
+    last_activity_date = Column(DateTime(timezone=True), nullable=True)
+    
+    updated_at = Column(DateTime(timezone=True), onupdate=func.now())
+
+    # Relationships
+    user = relationship("User", back_populates="profile")

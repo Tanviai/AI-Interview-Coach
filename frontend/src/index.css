@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Fonts */
+    font-family: 'Plus Jakarta Sans', 'Outfit', system-ui, sans-serif;
+    
+    /* Colors (RGB format for tailwind opacity compatibility) */
+    --background: 248, 250, 252;      /* Slate 50 */
+    --foreground: 15, 23, 42;         /* Slate 900 */
+    
+    --primary: 99, 102, 241;          /* Indigo 500 */
+    --primary-foreground: 255, 255, 255;
+    
+    --secondary: 167, 139, 250;        /* Violet 400 */
+    --secondary-foreground: 15, 23, 42;
+    
+    --accent: 13, 148, 136;           /* Teal 600 */
+    --accent-foreground: 255, 255, 255;
+    
+    --muted: 100, 116, 139;           /* Slate 500 */
+    --muted-foreground: 241, 245, 249; /* Slate 100 */
+    
+    --card: 255, 255, 255;
+    --card-foreground: 15, 23, 42;
+    
+    --border: 226, 232, 240;          /* Slate 200 */
+    --input: 241, 245, 249;
+    --ring: 99, 102, 241;
+    
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 10, 11, 21;         /* Deep slate black */
+    --foreground: 243, 244, 246;      /* Gray 100 */
+    
+    --primary: 129, 140, 248;         /* Indigo 400 */
+    --primary-foreground: 10, 11, 21;
+    
+    --secondary: 196, 181, 253;       /* Violet 300 */
+    --secondary-foreground: 10, 11, 21;
+    
+    --accent: 45, 212, 191;           /* Teal 400 */
+    --accent-foreground: 10, 11, 21;
+    
+    --muted: 156, 163, 175;           /* Gray 400 */
+    --muted-foreground: 24, 28, 48;   /* Darker background card */
+    
+    --card: 17, 20, 38;               /* Deep navy slate */
+    --card-foreground: 243, 244, 246;
+    
+    --border: 31, 38, 68;             /* Custom border indigo-slate */
+    --input: 17, 20, 38;
+    --ring: 129, 140, 248;
+  }
+}
+
+@layer utilities {
+  /* Premium Glassmorphic Classes */
+  .glass-card-light {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .glass-card-dark {
+    background: rgba(17, 20, 38, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+  }
+}
+
+/* Custom Scrollbar for modern feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.5);
+}
