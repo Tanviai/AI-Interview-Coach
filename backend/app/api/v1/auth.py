@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.db.session import get_db
 from app.core import security
 from app.models.user import User, Profile
-from app.schemas.user import UserCreate, UserLogin, Token, UserWithProfileOut, ProfileUpdate
+from app.schemas.user import UserCreate, UserLogin, Token, LoginResponse, UserWithProfileOut, ProfileUpdate
 from app.api.deps import get_current_user
 
 router = APIRouter(prefix="/auth", tags=["authentication"])
@@ -26,8 +26,13 @@ def register(user_in: UserCreate, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(db_user)
     
-    # Initialize empty profile for user
-    db_profile = Profile(user_id=db_user.id)
+    # Parse name into first/last for profile
+    name_parts = user_in.name.strip().split(None, 1)
+    first_name = name_parts[0]
+    last_name = name_parts[1] if len(name_parts) > 1 else None
+
+    # Initialize profile for user with name
+    db_profile = Profile(user_id=db_user.id, first_name=first_name, last_name=last_name)
     db.add(db_profile)
     db.commit()
     
@@ -35,7 +40,7 @@ def register(user_in: UserCreate, db: Session = Depends(get_db)):
     db.refresh(db_user)
     return db_user
 
-@router.post("/login", response_model=Token)
+@router.post("/login", response_model=LoginResponse)
 def login_json(login_in: UserLogin, db: Session = Depends(get_db)):
     """JSON-based Login endpoint (primarily used by React SPA frontend)."""
     user = db.query(User).filter(User.email == login_in.email).first()
@@ -52,7 +57,7 @@ def login_json(login_in: UserLogin, db: Session = Depends(get_db)):
         )
         
     access_token = security.create_access_token(subject=user.id)
-    return {"access_token": access_token, "token_type": "bearer"}
+    return {"access_token": access_token, "token_type": "bearer", "user": user}
 
 @router.post("/login/access-token", response_model=Token)
 def login_form(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):

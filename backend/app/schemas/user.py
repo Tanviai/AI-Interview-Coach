@@ -39,10 +39,11 @@ class UserBase(BaseModel):
     email: EmailStr
 
 class UserCreate(UserBase):
-    password: str = Field(..., min_length=6)
+    name: str = Field(..., min_length=1, max_length=100)
+    password: str = Field(..., min_length=6, max_length=128)
 
 class UserLogin(UserBase):
-    password: str
+    password: str = Field(..., min_length=1, max_length=128)
 
 class UserOut(UserBase):
     id: int
@@ -58,3 +59,8 @@ class UserWithProfileOut(UserOut):
     
     class Config:
         from_attributes = True
+
+class LoginResponse(BaseModel):
+    access_token: str
+    token_type: str
+    user: UserWithProfileOut

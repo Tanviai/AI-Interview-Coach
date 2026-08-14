@@ -28,7 +28,7 @@ interface AuthContextType {
   user: User | null
   loading: boolean
   login: (email: string, password: string) => Promise<void>
-  register: (email: string, password: string) => Promise<void>
+  register: (name: string, email: string, password: string) => Promise<void>
   logout: () => void
   updateProfile: (data: Partial<Profile>) => Promise<void>
   refreshUser: () => Promise<void>
@@ -71,34 +71,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = async (email: string, password: string) => {
     setLoading(true)
     try {
-      const response = await api.post<{ access_token: string; token_type: string }>('/auth/login', {
+      const response = await api.post<{ access_token: string; token_type: string; user: User }>('/auth/login', {
         email,
         password,
       })
       localStorage.setItem('token', response.data.access_token)
-      // Retrieve profile details
-      const userResponse = await api.get<User>('/auth/me')
-      setUser(userResponse.data)
+      setUser(response.data.user)
       navigate('/')
-    } catch (err: any) {
+    } catch (err: unknown) {
       localStorage.removeItem('token')
       setUser(null)
-      throw new Error(err.response?.data?.detail || 'Login failed. Please check your credentials.')
+      const message = (err as { response?: { data?: { detail?: string } } }).response?.data?.detail
+      throw new Error(message || 'Login failed. Please check your credentials.')
     } finally {
       setLoading(false)
     }
   }
 
   // Action: User Registration
-  const register = async (email: string, password: string) => {
+  const register = async (name: string, email: string, password: string) => {
     setLoading(true)
     try {
-      // Create user account
-      await api.post('/auth/register', { email, password })
-      // Auto login user after successful signup
+      await api.post('/auth/register', { name, email, password })
       await login(email, password)
-    } catch (err: any) {
-      throw new Error(err.response?.data?.detail || 'Registration failed. Try again.')
+    } catch (err: unknown) {
+      const message = (err as { response?: { data?: { detail?: string } } }).response?.data?.detail
+      throw new Error(message || 'Registration failed. Try again.')
     } finally {
       setLoading(false)
     }
