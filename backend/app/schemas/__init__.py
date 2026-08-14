@@ -8,6 +8,13 @@ from app.schemas.user import (
     ProfileOut,
     UserWithProfileOut
 )
+from app.schemas.resume import (
+    ParsedResumeData,
+    ATSAnalysisResult,
+    ResumeOut,
+    JobMatchIn,
+    JobMatchOut
+)
 
 __all__ = [
     "Token",
@@ -17,5 +24,10 @@ __all__ = [
     "UserOut",
     "ProfileUpdate",
     "ProfileOut",
-    "UserWithProfileOut"
+    "UserWithProfileOut",
+    "ParsedResumeData",
+    "ATSAnalysisResult",
+    "ResumeOut",
+    "JobMatchIn",
+    "JobMatchOut"
 ]

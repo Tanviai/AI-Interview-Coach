@@ -6,6 +6,7 @@ import { ProtectedRoute, GuestRoute } from './components/RouteGuards'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
+import Resume from './pages/Resume'
 
 const PagePlaceholder = ({ name }: { name: string }) => (
   <div className="space-y-4">
@@ -156,7 +157,7 @@ export default function App() {
               <Route path="/" element={<Dashboard />} />
               <Route path="/interview" element={<PagePlaceholder name="AI Mock Interview Coach" />} />
               <Route path="/coding" element={<PagePlaceholder name="Coding Interview Arena" />} />
-              <Route path="/resume" element={<PagePlaceholder name="Resume Analyzer & ATS Scoring" />} />
+              <Route path="/resume" element={<Resume />} />
               <Route path="/mentor" element={<PagePlaceholder name="AI Career Mentor" />} />
               <Route path="/settings" element={<PagePlaceholder name="Settings" />} />
               <Route path="/admin" element={<PagePlaceholder name="Admin Control Panel" />} />
