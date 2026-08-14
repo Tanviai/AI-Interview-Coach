@@ -6,7 +6,7 @@ from app.db.session import Base
 class MentorChat(Base):
     __tablename__ = "mentor_chats"
 
-    id = Column(Integer, primary key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     message = Column(Text, nullable=False)
     sender = Column(String(10), nullable=False)        # "user" or "assistant"

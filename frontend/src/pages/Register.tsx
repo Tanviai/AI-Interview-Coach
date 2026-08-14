@@ -1,11 +1,12 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Mail, Lock, Sparkles, AlertCircle } from 'lucide-react'
+import { Mail, Lock, Sparkles, AlertCircle, User } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
 export default function Register() {
   const { register } = useAuth()
+  const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -17,6 +18,11 @@ export default function Register() {
     setError(null)
 
     // Clientside Validations
+    if (!name.trim()) {
+      setError('Name is required.')
+      return
+    }
+
     if (password !== confirmPassword) {
       setError('Passwords do not match.')
       return
@@ -29,7 +35,7 @@ export default function Register() {
 
     setSubmitting(true)
     try {
-      await register(email, password)
+      await register(name.trim(), email, password)
     } catch (err: any) {
       setError(err.message || 'Registration failed. Please try again.')
       setSubmitting(false)
@@ -71,6 +77,28 @@ export default function Register() {
 
         <form className="mt-8 space-y-4" onSubmit={handleSubmit}>
           <div className="space-y-4 rounded-md shadow-sm">
+            <div>
+              <label htmlFor="full-name" className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-2">
+                Full Name
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted-foreground">
+                  <User size={18} />
+                </div>
+                <input
+                  id="full-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="appearance-none rounded-lg relative block w-full pl-10 pr-3 py-2.5 border border-border bg-input/40 placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-sm"
+                  placeholder="Jane Doe"
+                />
+              </div>
+            </div>
+
             <div>
               <label htmlFor="email-address" className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-2">
                 Email Address

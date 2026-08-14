@@ -6,7 +6,7 @@ from app.db.session import Base
 class Interview(Base):
     __tablename__ = "interviews"
 
-    id = Column(Integer, primary key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     type = Column(String(50), nullable=False)           # HR, Behavioral, Technical, Coding, System Design
     role = Column(String(100), nullable=False)          # Frontend, Backend, etc.
@@ -36,7 +36,7 @@ class Interview(Base):
 class InterviewQuestion(Base):
     __tablename__ = "interview_questions"
 
-    id = Column(Integer, primary key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True)
     interview_id = Column(Integer, ForeignKey("interviews.id", ondelete="CASCADE"), nullable=False)
     question_text = Column(Text, nullable=False)
     ideal_answer = Column(Text, nullable=True)

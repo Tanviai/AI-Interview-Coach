@@ -24,4 +24,22 @@ api.interceptors.request.use(
   }
 )
 
+// Response Interceptor: Handle expired/invalid tokens
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      const requestUrl = error.config?.url || ''
+      const isAuthRequest = requestUrl.includes('/auth/login') || requestUrl.includes('/auth/register')
+      if (!isAuthRequest) {
+        localStorage.removeItem('token')
+        if (window.location.pathname !== '/login' && window.location.pathname !== '/register') {
+          window.location.href = '/login'
+        }
+      }
+    }
+    return Promise.reject(error)
+  }
+)
+
 export default api
