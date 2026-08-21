@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { FileText, Sparkles, RefreshCw, BarChart2, CheckSquare, Layers } from 'lucide-react'
+import { useState } from 'react'
+import { FileText, RefreshCw, BarChart2, CheckSquare, Layers } from 'lucide-react'
 import { useResume } from '../hooks/useResume'
 import ResumeUploader from '../components/resume/ResumeUploader'
 import ATSScore from '../components/resume/ATSScore'
@@ -7,7 +7,7 @@ import ResumeSections from '../components/resume/ResumeSections'
 import JobMatch from '../components/resume/JobMatch'
 
 export default function Resume() {
-  const { data: resume, isLoading, isError, refetch } = useResume()
+  const { data: resume, isLoading, isError } = useResume()
   const [activeTab, setActiveTab] = useState<'ats' | 'parsed' | 'job'>('ats')
   const [showReuploader, setShowReuploader] = useState(false)
 

@@ -1,4 +1,3 @@
-import React from 'react'
 import { CheckCircle2, AlertCircle, FileText, HelpCircle } from 'lucide-react'
 import { ATSAnalysisResult } from '../../hooks/useResume'
 

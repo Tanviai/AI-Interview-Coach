@@ -1,4 +1,3 @@
-import React from 'react'
 import { Briefcase, GraduationCap, Code, Globe, Mail, Phone, MapPin, List } from 'lucide-react'
 import { ParsedResumeData } from '../../hooks/useResume'
 

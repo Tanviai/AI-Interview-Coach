@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react'
-import { UploadCloud, FileText, AlertCircle, Sparkles } from 'lucide-react'
+import { UploadCloud, AlertCircle, Sparkles } from 'lucide-react'
 import { useUploadResume } from '../../hooks/useResume'
 
 export default function ResumeUploader() {
