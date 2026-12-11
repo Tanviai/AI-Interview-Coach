@@ -13,6 +13,13 @@ python-multipart==0.0.9
 pypdf==4.2.0
 reportlab==4.2.0
 python-dotenv==1.0.1
-numpy==1.26.4
+numpy>=1.26.4,<3.0.0
 faiss-cpu==1.8.0
 sentence-transformers==3.0.1
+imageio-ffmpeg==0.8.1
+edge-tts==7.3.1
+gTTS==2.5.4
+chromadb>=1.5.0
+python-docx>=1.1.0
+opencv-python-headless>=4.10.0
+mediapipe>=0.10.14

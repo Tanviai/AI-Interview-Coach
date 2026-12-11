@@ -1,0 +1,33 @@
+# Data Structures & Algorithms Core Concepts
+
+## Topic: Time & Space Complexity & Asymptotic Notation
+- **Big O Notation**: Describes upper bound on growth rate as input size $N$ approaches infinity.
+- **Common Complexities**:
+  - $O(1)$: Constant (Hash map lookups on average, array indexing)
+  - $O(\log N)$: Logarithmic (Binary search, balanced binary search tree operations)
+  - $O(N)$: Linear (Single loop pass, linear scan)
+  - $O(N \log N)$: Linearithmic (MergeSort, QuickSort average case, HeapSort)
+  - $O(N^2)$: Quadratic (Nested loops, BubbleSort, InsertionSort)
+  - $O(2^N)$ / $O(N!)$: Exponential / Factorial (Subset generation, traveling salesperson brute-force)
+
+## Topic: Dynamic Programming (DP)
+- **Core Principles**:
+  1. Overlapping Subproblems: Subproblems are computed repeatedly.
+  2. Optimal Substructure: Optimal solution to problem incorporates optimal solutions to subproblems.
+- **Approaches**:
+  - **Top-Down (Memoization)**: Recursive exploration caching computed subproblem results in a hash map or array. Easier to formulate.
+  - **Bottom-Up (Tabulation)**: Iterative filling of a DP table from base cases upward. Avoids call stack overflow and enables space optimization (e.g. keeping only the last 2 states).
+- **Classic Problems**: 0/1 Knapsack, Longest Common Subsequence (LCS), Longest Increasing Subsequence (LIS), Edit Distance, Coin Change.
+
+## Topic: Graphs & Traversal Patterns
+- **Representations**: Adjacency List ($O(V + E)$ space, optimal for sparse graphs) vs Adjacency Matrix ($O(V^2)$ space, quick edge lookup for dense graphs).
+- **Breadth-First Search (BFS)**: Uses a FIFO queue. Computes shortest path in unweighted graphs. Time: $O(V + E)$.
+- **Depth-First Search (DFS)**: Uses recursion or explicit LIFO stack. Used for topological sorting, cycle detection, connected components.
+- **Dijkstra's Algorithm**: Single-source shortest path for non-negative weighted graphs using a min-heap priority queue. Time complexity: $O((V + E) \log V)$.
+- **Disjoint Set Union (DSU / Union-Find)**: Tracks partitioned sets with path compression and union by rank. Nearly constant amortized time $\alpha(N)$ per operation (Inverse Ackermann function). Kruskal's MST algorithm.
+
+## Topic: Trees & Balanced Search Trees
+- **Binary Search Tree (BST)**: Left subtree keys < root < right subtree keys. Inorder traversal produces sorted order.
+- **AVL Tree vs Red-Black Tree**:
+  - AVL trees are strictly balanced (height difference at most 1), providing faster lookups ($O(\log N)$ with lower constant factor).
+  - Red-Black trees allow slightly more height slack, resulting in faster insertions and deletions (fewer rotations). Standard for C++ `std::map` and Java `TreeMap`.

@@ -1,0 +1,24 @@
+# Python Core & Advanced Interview Knowledge
+
+## Topic: Memory Management & GIL (Global Interpreter Lock)
+- **Concept**: CPython utilizes reference counting combined with a cyclic garbage collector to manage memory. Every Python object contains an `ob_refcnt`. When reference count drops to 0, memory is immediately deallocated. For circular references (e.g., A references B and B references A), a generational cyclic garbage collector runs periodically dividing objects into 3 generations (Gen 0, 1, 2) based on survival age.
+- **The Global Interpreter Lock (GIL)**: A mutex that protects access to Python objects, preventing multiple native threads from executing Python bytecodes at once in CPython. This ensures thread-safety in memory management but prevents CPU-bound multi-threading.
+- **Overcoming the GIL**:
+  - For CPU-bound tasks: Use `multiprocessing` or `concurrent.futures.ProcessPoolExecutor` to spawn separate OS processes with independent memory spaces and GILs.
+  - For I/O-bound tasks: Use `asyncio` or standard multi-threading (`threading`), as threads release the GIL during blocking system calls and network I/O.
+  - Alternative interpreters: PyPy (uses JIT), Jython, or Python 3.13+ free-threaded build (PEP 703).
+
+## Topic: Generators, Iterators, and Iterables
+- **Iterable**: An object that implements `__iter__()` returning an iterator (e.g., lists, tuples, dicts).
+- **Iterator**: An object that implements `__next__()` and `__iter__()`, raising `StopIteration` when elements are exhausted.
+- **Generator**: A function containing `yield`. It produces values lazily on-demand, saving memory by maintaining state across invocations via frame evaluation rather than computing the entire collection in memory at once.
+- **Generator Expressions**: Memory-efficient comprehension syntax using parentheses: `(x * 2 for x in large_stream)`.
+
+## Topic: Metaclasses, Decorators, and Descriptors
+- **Decorators**: Higher-order functions that take a callable, wrap it with additional behavior (logging, caching, authentication), and return the wrapped callable. Implemented using closures and `functools.wraps`.
+- **Descriptors**: Classes defining any of `__get__`, `__set__`, or `__delete__`. Underlies `@property`, `@classmethod`, `@staticmethod`, and ORM field mappings.
+- **Metaclasses**: The "class of a class". `type` is the default metaclass. Custom metaclasses override `__new__` or `__init__` to intercept class definition, enforce coding contracts, or register plugin subclasses.
+
+## Topic: Asyncio and Coroutines
+- **Event Loop**: A single-threaded event loop schedules and executes non-blocking tasks. Coroutines yield control back to the loop using `await`.
+- **Tasks vs Futures**: A `Task` wraps a coroutine and schedules its execution immediately on the loop. A `Future` is a low-level object representing an eventual asynchronous result.

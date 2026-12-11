@@ -1,0 +1,18 @@
+# HR Interview Principles & Culture Fit Guidelines
+
+## Topic: Core HR Competency Evaluation
+- **Cultural Alignment**: Evaluates mutual alignment with company values, working style (autonomous vs highly coordinated), speed of execution, customer obsession, and intellectual humility.
+- **Career Trajectory & Motivation**:
+  - Why this role and company: Candidates should articulate clear alignment between company products/mission and their long-term growth trajectory rather than generic flattery.
+  - Short-term & Long-term Goals: Articulate concrete skill development goals for 1-2 years and leadership/technical mastery aspirations for 3-5 years.
+
+## Topic: Difficult Workplace Scenarios & Conflict Resolution
+- **Managing Disagreements**:
+  - Principles: Focus on objective evidence, shared team outcomes, and data over personal pride.
+  - "Disagree and Commit": Ability to voice reasoned dissent during the decision phase, but once a collective consensus is reached, support execution with 100% commitment.
+- **Handling Tight Deadlines & Prioritization**:
+  - Framework: Use Eisenhow Matrix (Urgent vs Important), proactive stakeholder expectation management, scope trimming (delivering MVP first), and avoiding silent failures by communicating blockers early.
+
+## Topic: Professional Communication & Compensation Dialogues
+- **Executive Presence**: Concise framing (Bottom Line Up Front / BLUF), avoiding rambling, and structuring responses with clear milestones.
+- **Salary Negotiation & Expectations**: Articulate market research benchmarks, flexibility on total compensation structure (base salary, equity/RSUs, performance bonuses, signing bonus), and emphasize value delivery.

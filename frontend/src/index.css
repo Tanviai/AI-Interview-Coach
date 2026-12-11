@@ -4,78 +4,120 @@
 
 @layer base {
   :root {
-    /* Fonts */
     font-family: 'Plus Jakarta Sans', 'Outfit', system-ui, sans-serif;
-    
-    /* Colors (RGB format for tailwind opacity compatibility) */
-    --background: 248, 250, 252;      /* Slate 50 */
-    --foreground: 15, 23, 42;         /* Slate 900 */
-    
-    --primary: 99, 102, 241;          /* Indigo 500 */
+
+    /* High-Contrast Crisp Light Theme Tokens (RGB tuples for Tailwind opacity) */
+    --background: 248, 250, 252;          /* Slate 50 */
+    --foreground: 15, 23, 42;             /* Slate 900 */
+
+    --primary: 79, 70, 229;               /* Indigo 600 */
     --primary-foreground: 255, 255, 255;
-    
-    --secondary: 167, 139, 250;        /* Violet 400 */
+
+    --secondary: 241, 245, 249;           /* Slate 100 surface */
     --secondary-foreground: 15, 23, 42;
-    
-    --accent: 13, 148, 136;           /* Teal 600 */
+
+    --accent: 13, 148, 136;               /* Teal 600 */
     --accent-foreground: 255, 255, 255;
-    
-    --muted: 100, 116, 139;           /* Slate 500 */
-    --muted-foreground: 241, 245, 249; /* Slate 100 */
-    
-    --card: 255, 255, 255;
-    --card-foreground: 15, 23, 42;
-    
-    --border: 226, 232, 240;          /* Slate 200 */
-    --input: 241, 245, 249;
-    --ring: 99, 102, 241;
-    
+
+    --destructive: 225, 29, 72;           /* Rose 600 */
+    --destructive-foreground: 255, 255, 255;
+
+    --muted: 241, 245, 249;               /* Slate 100 subtle background */
+    --muted-foreground: 71, 85, 105;      /* Slate 600 readable text */
+
+    --card: 255, 255, 255;                /* Pure white */
+    --card-foreground: 15, 23, 42;        /* Slate 900 */
+
+    --border: 203, 213, 225;              /* Slate 300 crisp borders */
+    --input: 255, 255, 255;
+    --ring: 79, 70, 229;
+
     --radius: 0.75rem;
+    color-scheme: light;
   }
 
   .dark {
-    --background: 10, 11, 21;         /* Deep slate black */
-    --foreground: 243, 244, 246;      /* Gray 100 */
-    
-    --primary: 129, 140, 248;         /* Indigo 400 */
-    --primary-foreground: 10, 11, 21;
-    
-    --secondary: 196, 181, 253;       /* Violet 300 */
-    --secondary-foreground: 10, 11, 21;
-    
-    --accent: 45, 212, 191;           /* Teal 400 */
-    --accent-foreground: 10, 11, 21;
-    
-    --muted: 156, 163, 175;           /* Gray 400 */
-    --muted-foreground: 24, 28, 48;   /* Darker background card */
-    
-    --card: 17, 20, 38;               /* Deep navy slate */
-    --card-foreground: 243, 244, 246;
-    
-    --border: 31, 38, 68;             /* Custom border indigo-slate */
-    --input: 17, 20, 38;
+    /* High-Contrast Crisp Dark Theme Tokens */
+    --background: 10, 14, 26;             /* Deep Slate Midnight */
+    --foreground: 248, 250, 252;          /* Slate 50 Crisp White Text */
+
+    --primary: 99, 102, 241;              /* Indigo 500 */
+    --primary-foreground: 255, 255, 255;
+
+    --secondary: 30, 41, 59;              /* Slate 800 surface */
+    --secondary-foreground: 241, 245, 249;
+
+    --accent: 45, 212, 191;               /* Teal 400 */
+    --accent-foreground: 15, 23, 42;
+
+    --destructive: 244, 63, 94;           /* Rose 500 */
+    --destructive-foreground: 255, 255, 255;
+
+    --muted: 30, 41, 59;                  /* Slate 800 subtle background */
+    --muted-foreground: 148, 163, 184;    /* Slate 400 readable silver text */
+
+    --card: 17, 24, 39;                   /* Slate 900 deep card */
+    --card-foreground: 248, 250, 252;
+
+    --border: 51, 65, 85;                 /* Slate 700 clear border */
+    --input: 30, 41, 59;                  /* Slate 800 input surface */
     --ring: 129, 140, 248;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
+  }
+
+  input,
+  textarea,
+  select {
+    color: rgb(var(--foreground));
+  }
+
+  select option {
+    background-color: rgb(var(--card));
+    color: rgb(var(--foreground));
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgb(var(--muted-foreground));
+    opacity: 0.75;
   }
 }
 
 @layer utilities {
-  /* Premium Glassmorphic Classes */
+  /* Theme-adaptive Glassmorphic Classes */
   .glass-card-light {
-    background: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(203, 213, 225, 0.8);
   }
 
   .glass-card-dark {
-    background: rgba(17, 20, 38, 0.55);
+    background: rgba(17, 24, 39, 0.85);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(51, 65, 85, 0.7);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(203, 213, 225, 0.85);
+  }
+
+  .dark .glass-card {
+    background: rgba(17, 24, 39, 0.82);
+    border: 1px solid rgba(51, 65, 85, 0.7);
   }
 
   .text-glow {
-    text-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+    text-shadow: 0 0 20px rgba(99, 102, 241, 0.35);
   }
 }
 
@@ -90,10 +132,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(156, 163, 175, 0.3);
+  background: rgba(148, 163, 184, 0.35);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(156, 163, 175, 0.5);
+  background: rgba(148, 163, 184, 0.55);
 }

@@ -1,0 +1,21 @@
+# Modern C++ & Systems Programming Knowledge
+
+## Topic: RAII & Smart Pointers
+- **RAII (Resource Acquisition Is Initialization)**: Core C++ idiom where resource lifespan (heap memory, mutex lock, file descriptor) is tied directly to the lifetime of stack objects. When the object falls out of scope, its destructor is automatically called, guaranteeing exception safety without manual cleanup.
+- **Smart Pointers (C++11/14/17/20)**:
+  - `std::unique_ptr`: Sole ownership of a dynamically allocated object. Non-copyable, only movable via `std::move`. Zero runtime overhead compared to a raw pointer.
+  - `std::shared_ptr`: Shared ownership maintained via an atomic reference count stored in a control block. Overhead includes control block allocation and atomic counter increments/decrements.
+  - `std::weak_ptr`: Non-owning observer of a `shared_ptr`. Breaks cyclic references that would otherwise prevent memory deallocation. Must call `.lock()` to acquire a temporary `shared_ptr` before access.
+
+## Topic: Move Semantics & Rvalue References
+- **Lvalues vs Rvalues**: Lvalues refer to identifiable memory locations with persistent names (`x = 5;`). Rvalues are temporary values without persistent names (`x + 5`, literals).
+- **Rvalue Reference (`&&`)**: Binds to temporary objects, enabling resources (such as dynamic array buffers in `std::vector` or `std::string`) to be stolen rather than deep-copied.
+- **std::move**: Unconditional cast of an expression to an rvalue reference, signaling that the object may be gutted. Does not actually move bytes by itself.
+- **Rule of Zero / Three / Five**:
+  - Rule of Zero: Prefer classes that do not manage resources directly, relying on standard containers and smart pointers.
+  - Rule of Five: If a class defines custom Destructor, Copy Constructor, Copy Assignment, Move Constructor, or Move Assignment, it should define or delete all five.
+
+## Topic: Virtual Functions & VTables
+- **Polymorphism**: Dynamic dispatch through virtual functions.
+- **VTable (Virtual Method Table)**: Static table created per class containing pointers to the class's virtual methods.
+- **VPointer (vptr)**: Hidden pointer embedded in every object instance pointing to its class's VTable. Adds 8 bytes overhead on 64-bit systems and indirect branch penalty on function invocation.

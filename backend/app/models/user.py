@@ -20,6 +20,7 @@ class User(Base):
     interviews = relationship("Interview", back_populates="user", cascade="all, delete-orphan")
     mentor_chats = relationship("MentorChat", back_populates="user", cascade="all, delete-orphan")
     achievements = relationship("UserAchievement", back_populates="user", cascade="all, delete-orphan")
+    coding_submissions = relationship("CodingSubmission", back_populates="user", cascade="all, delete-orphan")
 
 class Profile(Base):
     __tablename__ = "profiles"
@@ -30,12 +31,22 @@ class Profile(Base):
     last_name = Column(String(100), nullable=True)
     avatar_url = Column(String(500), nullable=True)
     
-    # Career Preferences
-    role_preference = Column(String(100), nullable=True)      # e.g., "Full Stack", "AI/ML"
-    experience_level = Column(String(50), nullable=True)       # e.g., "Entry", "Mid", "Senior"
-    target_company = Column(String(100), nullable=True)       # e.g., "Google", "Amazon"
-    resume_text = Column(Text, nullable=True)                  # Stored resume text after parsing
-    resume_score = Column(Integer, nullable=True)              # ATS Score
+    # Academic & Career Details
+    college = Column(String(150), nullable=True)
+    branch = Column(String(100), nullable=True)
+    graduation_year = Column(String(20), nullable=True)
+    target_role = Column(String(100), nullable=True)
+    target_company = Column(String(100), nullable=True)
+    skills = Column(Text, nullable=True)
+    github = Column(String(200), nullable=True)
+    linkedin = Column(String(200), nullable=True)
+    bio = Column(Text, nullable=True)
+
+    # Legacy fields
+    role_preference = Column(String(100), nullable=True)
+    experience_level = Column(String(50), nullable=True)
+    resume_text = Column(Text, nullable=True)
+    resume_score = Column(Integer, nullable=True)
     
     # Gamification details
     streak_count = Column(Integer, default=0)

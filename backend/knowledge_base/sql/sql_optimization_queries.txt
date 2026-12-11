@@ -1,0 +1,26 @@
+# SQL Query Optimization & Architecture Knowledge
+
+## Topic: SQL Joins and Query Execution Plans
+- **Join Algorithms in RDBMS Engines**:
+  - **Nested Loop Join**: For each row in outer table, scans inner table. Efficient when outer table is small and inner table has an index on join key.
+  - **Hash Join**: Builds a hash table in memory from the smaller build input, then streams and probes the probe input. Excellent for large unsorted datasets with equijoins.
+  - **Merge Join (Sort-Merge)**: Both inputs must be sorted on join attributes. Simultaneously advances pointers through both datasets. Very fast if indexes already provide sorted order.
+- **EXPLAIN & EXPLAIN ANALYZE**:
+  - Inspects query execution plan: identifies whether indexes are used (`Index Scan`, `Index Range Scan`, `Covering Index Scan`) or if full table scans (`ALL` / `Seq Scan`) occur.
+  - Displays estimated cost, actual execution time, rows filtered, and join strategies.
+
+## Topic: Indexing Best Practices & Pitfalls
+- **Composite Indexes & Leftmost Prefix Rule**: An index on `(A, B, C)` can satisfy queries filtering on `(A)`, `(A, B)`, and `(A, B, C)`, but NOT queries filtering solely on `(B)` or `(C)`.
+- **Covering Index**: An index containing all columns requested in the query (`SELECT`, `WHERE`, `JOIN`, `ORDER BY`), eliminating the secondary table page lookup (Bookmark Lookup / Row ID lookup).
+- **Index SARGability (Search Argument Able)**:
+  - Applying functions to indexed columns (e.g. `WHERE YEAR(created_at) = 2026` or `WHERE LOWER(email) = '...'`) invalidates index usage, forcing a full table scan.
+  - Rewrite using ranges: `WHERE created_at >= '2026-01-01' AND created_at < '2027-01-01'`.
+  - Leading wildcard in LIKE: `WHERE username LIKE '%doe'` cannot utilize a B-Tree index, whereas `WHERE username LIKE 'doe%'` uses an index range scan.
+
+## Topic: Window Functions & Analytical SQL
+- **Window vs Aggregate**: Window functions (`OVER (PARTITION BY ... ORDER BY ...)`) compute aggregated values across row partitions without collapsing the result set into a single row.
+- **Ranking Functions**:
+  - `ROW_NUMBER()`: Unique sequential integer per row within partition.
+  - `RANK()`: Assigns identical rank to ties, leaving gaps in rank numbering (1, 2, 2, 4).
+  - `DENSE_RANK()`: Assigns identical rank to ties without gaps (1, 2, 2, 3).
+- **Offset Functions**: `LEAD()` and `LAG()` retrieve values from preceding or succeeding rows without self-joins.

@@ -1,0 +1,19 @@
+# Machine Learning Fundamentals & Model Evaluation Knowledge
+
+## Topic: Bias-Variance Tradeoff & Regularization
+- **High Bias (Underfitting)**: The model is overly simplistic (e.g. linear model on complex non-linear data). High training error and high test error. Misses underlying data patterns.
+  - Mitigation: Increase model complexity, add polynomial/interaction features, decrease regularization penalty.
+- **High Variance (Overfitting)**: The model learns training data noise and random idiosyncrasies. Low training error but high validation/test error. Poor generalization.
+  - Mitigation: Collect more training samples, feature selection/dimensionality reduction, cross-validation, regularization, dropout (in neural networks), early stopping.
+- **Regularization Techniques**:
+  - **L1 Regularization (Lasso)**: Adds penalty proportional to absolute magnitude of coefficients $\lambda \sum |w_i|$. Drives redundant feature weights exactly to 0, performing automatic feature selection and producing sparse models.
+  - **L2 Regularization (Ridge)**: Adds penalty proportional to square of coefficient magnitudes $\lambda \sum w_i^2$. Shrinks weights smoothly toward zero without eliminating features entirely. Handles multicollinearity well.
+  - **Elastic Net**: Convex combination of L1 and L2 penalties: $\alpha L1 + (1-\alpha) L2$.
+
+## Topic: Classification Metrics & Evaluation
+- **Confusion Matrix**: True Positive (TP), False Positive (FP), True Negative (TN), False Negative (FN).
+- **Accuracy**: $\frac{TP + TN}{TP + FP + TN + FN}$. Misleading on imbalanced datasets (e.g., 99% fraud detection accuracy where 99% of samples are legitimate).
+- **Precision**: $\frac{TP}{TP + FP}$. Of all positive predictions, how many were actually positive? Critical when False Positives are costly (spam filter, loan approvals).
+- **Recall (Sensitivity)**: $\frac{TP}{TP + FN}$. Of all actual positive cases, how many did the model identify? Critical when False Negatives are catastrophic (medical cancer diagnosis, financial fraud).
+- **F1 Score**: Harmonic mean of Precision and Recall: $2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}$. Balances precision and recall on skewed distributions.
+- **ROC-AUC**: Receiver Operating Characteristic plot (True Positive Rate vs False Positive Rate across all classification thresholds). Area Under the Curve (AUC) measures threshold-independent ranking capability.

@@ -1,0 +1,18 @@
+# Behavioral Interviewing & The STAR Method Rubric
+
+## Topic: The STAR Framework in Action
+- **Situation (15% of answer)**: Set the context clearly and concisely. Outline the company, project, team setup, and specific business constraint or challenge. Avoid overly lengthy backstories.
+- **Task (10% of answer)**: Define your exact personal role and responsibility. What were you specifically accountable for achieving? Distinguish your responsibilities from the broader team's scope.
+- **Action (50-60% of answer - Core Weight)**: Explain step-by-step actions you personally took:
+  - Technical decisions made and trade-offs considered.
+  - Stakeholder alignment and cross-functional collaboration.
+  - Specific problem-solving methodologies used when unexpected obstacles arose.
+  - Highlight initiative, ownership, and deep domain mastery.
+- **Result (15-20% of answer)**: Conclude with quantifiable business or technical outcomes:
+  - Metric improvements: "Reduced API p99 latency by 42%", "Increased test coverage from 55% to 88%", "Saved $120k in annual cloud infrastructure costs".
+  - Lessons learned: What would you do differently in retrospect? How did the experience mature your engineering perspective?
+
+## Topic: Common Behavioral Themes & Evaluation Rubrics
+- **Ownership & Initiative**: Stepping up to resolve unassigned blockers, preventing outages proactively, and driving technical improvements beyond immediate sprint tickets.
+- **Handling Failure & Resilience**: Acknowledging a genuine mistake openly, owning the consequences, conducting a blameless post-mortem, and putting systemic safeguards in place to prevent recurrence.
+- **Mentorship & Team Impact**: Elevating peers through code reviews, design critiques, documentation, and sharing domain expertise.

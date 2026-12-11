@@ -1,0 +1,25 @@
+# Operating Systems Concepts & Architecture Knowledge
+
+## Topic: Processes vs Threads & Context Switching
+- **Process**: Independent execution unit with its own private virtual address space (Text/Code, Data, BSS, Heap, Stack), file descriptors, and OS resources. High creation and context switch overhead.
+- **Thread**: Lightweight execution unit within a process. Shares virtual address space, heap, and open files with other threads in the same process, but maintains its own program counter, stack, and CPU registers.
+- **Context Switch Overhead**: Involves saving CPU register state, switching kernel stack, updating the memory management unit (MMU) page table pointer (CR3 register on x86), and invalidating the Translation Lookaside Buffer (TLB), causing cache misses. Thread context switches within the same process do not invalidate page tables or flush the TLB.
+
+## Topic: Virtual Memory, Paging, and Page Faults
+- **Virtual Memory**: Decouples program logical address space from physical RAM, providing memory protection, isolation, and allowing processes to allocate memory exceeding physical RAM via swapping/paging.
+- **Paging Mechanism**: Logical memory divided into fixed-size Pages (typically 4KB). Physical memory divided into Page Frames. MMU translates virtual page numbers (VPN) to physical frame numbers (PFN) using Page Tables.
+- **Translation Lookaside Buffer (TLB)**: Hardware cache of recent virtual-to-physical address mappings. TLB hit provides single-cycle address translation; TLB miss requires multi-level page table walk.
+- **Page Fault**: Hardware interrupt triggered when accessing a virtual address whose page table entry has the valid bit unset (page not resident in RAM). The OS page fault handler suspends the process, allocates a physical frame, reads the page from disk/swap file, updates page table, and resumes the instruction.
+- **Thrashing**: Occurs when working set of all processes exceeds physical RAM capacity. The system spends more CPU time paging blocks in and out of disk than executing instructions. Mitigated by working set model and LRU page replacement.
+
+## Topic: Concurrency, Deadlocks, and Synchronization
+- **Race Condition**: Program behavior depends on non-deterministic interleaving or timing of concurrent threads accessing shared mutable state.
+- **Deadlock Conditions (Coffman Conditions - All 4 required)**:
+  1. Mutual Exclusion: At least one resource must be held in a non-shareable mode.
+  2. Hold and Wait: A process holds at least one resource while waiting to acquire additional resources held by others.
+  3. No Preemption: Resources cannot be forcibly seized; only released voluntarily.
+  4. Circular Wait: A closed chain of processes exists where each holds a resource requested by the next.
+- **Deadlock Handling**:
+  - Prevention: Eliminate one of the 4 conditions (e.g. enforce strict global resource acquisition ordering to prevent circular wait).
+  - Avoidance: Banker's Algorithm dynamically verifies that allocating a resource maintains a "Safe State".
+  - Detection and Recovery: Maintain a Wait-For Graph and terminate deadlocked processes or preempt resources.

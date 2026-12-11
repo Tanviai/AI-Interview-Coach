@@ -1,0 +1,20 @@
+[
+  {
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "category": "dsa",
+    "job_role": "Software Engineer",
+    "question": "Explain Binary Search, its preconditions, time complexity, and how to prevent integer overflow.",
+    "reference_answer": "Binary search is an efficient search algorithm on sorted arrays. Precondition: the search space or array must be monotonically sorted. Algorithm: Maintain left and right pointers. Calculate mid as left + (right - left) // 2 to avoid integer overflow in languages with fixed integer widths (instead of (left + right) // 2). If target matches array[mid], return mid. If target < array[mid], set right = mid - 1. Otherwise set left = mid + 1. Time complexity is O(log N) because search space halves at every step. Space complexity is O(1) for iterative approach.",
+    "key_concepts": ["Monotonic sorted order", "Integer overflow prevention", "O(log N) time complexity", "O(1) space complexity"]
+  },
+  {
+    "topic": "Hash Tables & Collision Resolution",
+    "difficulty": "Medium",
+    "category": "dsa",
+    "job_role": "Backend Engineer",
+    "question": "How do Hash Tables achieve O(1) average lookup time, and how are collisions resolved?",
+    "reference_answer": "Hash tables use a hash function to map keys to bucket indices in an underlying array. Average time complexity for insertion, deletion, and search is O(1) assuming a uniform hash distribution. Collision resolution techniques: 1. Separate Chaining: Each bucket holds a linked list or self-balancing binary search tree (e.g. Red-Black Tree in Java 8+ when chain length exceeds 8). 2. Open Addressing: All elements stored directly in the array; collisions resolved via Linear Probing (check index + 1, + 2; prone to primary clustering), Quadratic Probing (index + i^2), or Double Hashing. Load Factor = N / capacity. When load factor exceeds threshold (typically 0.75), rehashing occurs with a doubled array.",
+    "key_concepts": ["Hash function uniformity", "Separate chaining", "Open addressing", "Load factor and rehashing", "Worst case O(N) vs average O(1)"]
+  }
+]

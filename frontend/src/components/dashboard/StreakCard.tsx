@@ -29,7 +29,7 @@ export default function StreakCard({ currentStreak, longestStreak, loading }: St
           </div>
           <div className="pt-3 border-t border-border">
             <p className="text-xs uppercase tracking-wider text-muted-foreground">Longest Streak</p>
-            <p className="text-lg font-semibold mt-1">{longestStreak} days</p>
+            <p className="text-lg font-semibold mt-1">{longestStreak} {longestStreak === 1 ? 'day' : 'days'}</p>
           </div>
           {currentStreak === 0 && (
             <p className="text-sm text-muted-foreground">

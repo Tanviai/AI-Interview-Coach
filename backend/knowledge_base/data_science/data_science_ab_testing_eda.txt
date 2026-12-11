@@ -1,0 +1,19 @@
+# Data Science, Statistical Inference & A/B Testing Knowledge
+
+## Topic: A/B Testing & Hypothesis Testing
+- **Null Hypothesis ($H_0$)**: No true effect or difference exists between variant A (control) and variant B (treatment). Any observed discrepancy is due to chance.
+- **Alternative Hypothesis ($H_1$)**: There is a statistically significant difference between variants.
+- **P-Value**: Probability of observing test results at least as extreme as the observed sample, assuming the Null Hypothesis is true. If $p < \alpha$ (typically significance level $\alpha = 0.05$), reject $H_0$.
+- **Statistical Power ($1 - \beta$)**: Probability of correctly rejecting $H_0$ when a true effect exists (typically set to 80% or 90%). Minimum detectable effect (MDE) and sample size calculation depend on baseline conversion rate and variance.
+- **Errors**:
+  - Type I Error ($\alpha$, False Positive): Rejecting null hypothesis when it is actually true.
+  - Type II Error ($\beta$, False Negative): Failing to reject null hypothesis when treatment truly has an effect.
+- **Pitfalls in Online Experiments**:
+  - Peeking Problem: Repeatedly checking p-values and terminating tests early inflates Type I error rates. Use sequential testing (e.g. SPRT) or fixed sample horizons.
+  - Network Effects & SUTVA Violation: Stable Unit Treatment Value Assumption broken when users interact (e.g., social feeds or ride-sharing markets). Mitigate via cluster-based randomization.
+
+## Topic: Handling Missing Data & Feature Engineering
+- **Missing Data Mechanisms**:
+  - Missing Completely at Random (MCAR): Missingness independent of observed and unobserved variables. Safe to impute with mean/median or listwise deletion.
+  - Missing at Random (MAR): Missingness relates systematically to observed variables but not the missing value itself (e.g., men less likely to report depression score, but conditional on gender it is random). Impute via KNN or MICE (Multivariate Imputation by Chained Equations).
+  - Missing Not at Random (MNAR): Missingness depends on the unobserved value itself (e.g., high earners refusing to state income). Requires indicator flag or pattern-mixture modeling.

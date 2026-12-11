@@ -22,8 +22,8 @@ export default function WeaknessCard({ weaknesses, strengths, loading }: Weaknes
           </div>
         ) : (
           <ul className="space-y-2">
-            {strengths.map((item) => (
-              <li key={item} className="text-sm flex items-start gap-2">
+            {Array.from(new Set(strengths)).map((item, idx) => (
+              <li key={`${item}-${idx}`} className="text-sm flex items-start gap-2">
                 <span className="text-emerald-500 mt-0.5">✓</span>
                 <span>{item}</span>
               </li>
@@ -45,8 +45,8 @@ export default function WeaknessCard({ weaknesses, strengths, loading }: Weaknes
           </div>
         ) : (
           <ul className="space-y-2">
-            {weaknesses.map((item) => (
-              <li key={item} className="text-sm flex items-start gap-2">
+            {Array.from(new Set(weaknesses)).map((item, idx) => (
+              <li key={`${item}-${idx}`} className="text-sm flex items-start gap-2">
                 <span className="text-amber-500 mt-0.5">⚠</span>
                 <span>{item}</span>
               </li>

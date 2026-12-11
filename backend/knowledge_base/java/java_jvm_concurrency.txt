@@ -1,0 +1,22 @@
+# Java Enterprise, JVM Architecture & Concurrency Knowledge
+
+## Topic: JVM Memory Model & Garbage Collection
+- **JVM Memory Structure**: Divided into Heap (Eden, Survivor spaces S0/S1, Tenured/Old generation), Metaspace (class metadata, constant pool), JVM Stack (method frames, local variables), and Program Counter (PC) registers.
+- **Garbage Collectors**:
+  - **G1 GC (Garbage-First)**: Divides heap into equal regions. Prioritizes regions with the most garbage to meet predictable pause-time targets.
+  - **ZGC / Shenandoah**: Ultra-low latency concurrent collectors operating with sub-millisecond pause times regardless of heap size using colored pointers and load barriers.
+- **Stop-The-World (STW)**: All application threads are paused while GC analyzes reachable roots and updates pointer references.
+
+## Topic: Java Concurrency & Multithreading
+- **Thread Safety**: Achieved via synchronized blocks, intrinsic locks, and the `java.util.concurrent` locks package (`ReentrantLock`, `ReadWriteLock`).
+- **Volatile Keyword**: Guarantees memory visibility and prevents instruction reordering via memory barriers (Happens-Before relationship), but does NOT guarantee atomicity for compound operations (e.g., `count++`).
+- **Atomic Variables**: `AtomicInteger`, `AtomicReference` leverage hardware-level Compare-And-Swap (CAS) instructions for lock-free thread-safe updates.
+- **ExecutorService & ThreadPools**:
+  - `ThreadPoolExecutor`: Configured with core pool size, maximum pool size, keep-alive time, and work queue (`BlockingQueue`).
+  - Thread starvation and unbounded queue OOM risks must be managed using backpressure policies (CallerRunsPolicy, AbortPolicy).
+- **Virtual Threads (Project Loom, Java 21+)**: Lightweight user-mode threads managed by the JVM runtime, allowing millions of concurrent tasks with minimal memory overhead compared to 1:1 OS platform threads.
+
+## Topic: Spring Boot & Microservices Patterns
+- **Dependency Injection & IoC**: Inversion of Control delegates lifecycle and wiring of components to the ApplicationContext.
+- **Bean Scopes**: Singleton (default), Prototype (new instance per request), Request, Session.
+- **Resilience**: Circuit Breaker (Resilience4j) prevents cascading failures when downstream microservices degrade.

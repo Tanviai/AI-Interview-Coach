@@ -1,11 +1,13 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Mail, Lock, Sparkles, AlertCircle, User } from 'lucide-react'
+import { Mail, Lock, Sparkles, AlertCircle, User, Sun, Moon } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { useTheme } from '../context/ThemeContext'
 
 export default function Register() {
   const { register } = useAuth()
+  const { isDarkMode, toggleTheme } = useTheme()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -43,16 +45,25 @@ export default function Register() {
   }
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div className="min-h-screen bg-background text-foreground flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <button
+        type="button"
+        onClick={toggleTheme}
+        title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+        className="absolute top-6 right-6 z-20 p-2.5 rounded-xl border border-border bg-card hover:bg-muted text-foreground shadow-sm transition"
+      >
+        {isDarkMode ? <Sun size={18} className="text-amber-500" /> : <Moon size={18} className="text-indigo-600" />}
+      </button>
+
       {/* Decorative blurred backgrounds */}
       <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-primary/20 rounded-full blur-[80px] pointer-events-none"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-secondary/15 rounded-full blur-[80px] pointer-events-none"></div>
+      <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-accent/15 rounded-full blur-[80px] pointer-events-none"></div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="max-w-md w-full space-y-8 p-8 rounded-2xl bg-card border border-border shadow-xl relative z-10 glass-card-dark"
+        className="max-w-md w-full space-y-8 p-8 rounded-2xl border border-border shadow-xl relative z-10 glass-card"
       >
         <div className="text-center">
           <div className="mx-auto h-12 w-12 rounded-xl bg-primary flex items-center justify-center text-primary-foreground shadow-md shadow-primary/20">

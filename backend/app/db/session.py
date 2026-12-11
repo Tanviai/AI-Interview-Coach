@@ -1,4 +1,5 @@
 import re
+from urllib.parse import unquote
 import pymysql
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
@@ -15,6 +16,8 @@ def create_database_if_not_exists():
         match = re.match(r"mysql\+pymysql://([^:]+):([^@]+)@([^:/]+)(?::(\d+))?/(.+)", url)
         if match:
             user, password, host, port, dbname = match.groups()
+            user = unquote(user)
+            password = unquote(password)
             port = int(port) if port else 3306
             # Remove any query parameters like ?charset=utf8
             if "?" in dbname:

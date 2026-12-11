@@ -1,0 +1,24 @@
+# Computer Networks, Transport Protocols & Security Knowledge
+
+## Topic: TCP vs UDP & The 3-Way Handshake
+- **TCP (Transmission Control Protocol)**: Connection-oriented, reliable byte-stream protocol. Guarantees in-order delivery, flow control (Sliding Window), and congestion control (Slow Start, Congestion Avoidance, Fast Retransmit/Recovery).
+  - **3-Way Handshake (Connection Establishment)**:
+    1. Client $\to$ Server: `SYN` (seq = $X$)
+    2. Server $\to$ Client: `SYN-ACK` (seq = $Y$, ack = $X + 1$)
+    3. Client $\to$ Server: `ACK` (seq = $X + 1$, ack = $Y + 1$)
+  - **4-Way Termination Handshake**: `FIN` $\to$ `ACK` $\to$ `FIN` $\to$ `ACK`. Initiator enters `TIME_WAIT` state for $2 \times \text{MSL}$ (Maximum Segment Lifetime) to ensure trailing packets expire and final ACK is received.
+- **UDP (User Datagram Protocol)**: Connectionless, unreliable, lightweight datagram protocol. No handshake, no acknowledgment, no retransmission, minimal header overhead (8 bytes vs 20+ bytes in TCP). Ideal for DNS queries, video streaming, VoIP, gaming, and HTTP/3 QUIC.
+
+## Topic: HTTPS & The SSL/TLS Handshake
+- **Protocol Stack**: HTTP application layer wrapped over TLS security layer running on top of TCP transport.
+- **TLS 1.2 vs TLS 1.3**:
+  - **TLS 1.2 (2 RTT Handshake)**: Client Hello (cipher suites) $\to$ Server Hello + Certificate + Key Exchange $\to$ Client Key Exchange + Finished $\to$ Encrypted Session.
+  - **TLS 1.3 (1 RTT Handshake & 0-RTT Resumption)**: Ephemeral Diffie-Hellman key shares sent immediately in initial Client Hello, reducing connection latency from 2 Round Trip Times to 1 RTT. Supports 0-RTT early data for resumed sessions.
+- **Asymmetric vs Symmetric Encryption**:
+  - Asymmetric encryption (RSA, ECDHE) is used exclusively during handshake to authenticate server identity via X.509 certificates and safely negotiate a shared session key.
+  - Symmetric encryption (AES-GCM, ChaCha20-Poly1305) uses the shared session key for high-speed bulk data transfer.
+
+## Topic: HTTP Evolutions (HTTP/1.1 vs HTTP/2 vs HTTP/3)
+- **HTTP/1.1**: Text-based, persistent keep-alive connections, chunked transfer encoding. Suffers from Head-of-Line (HoL) blocking at application level (one slow request blocks subsequent requests on the same connection).
+- **HTTP/2**: Binary framing layer. Multiplexes concurrent request-response streams over a single TCP connection. Header compression via HPACK. Server push. Still suffers from transport-layer TCP HoL blocking when packet loss occurs.
+- **HTTP/3**: Runs over QUIC (Quick UDP Internet Connections) transport layer rather than TCP. Independent streams prevent packet loss on one stream from stalling other streams. Seamless connection migration when client IP changes (e.g. Wi-Fi to cellular) using 64-bit Connection IDs.

@@ -1,0 +1,31 @@
+# Database Management Systems (DBMS) Core Knowledge
+
+## Topic: ACID Properties & Transaction Management
+- **Atomicity**: All operations in a transaction succeed completely or none take effect. Managed using write-ahead logging (WAL) / undo logs for rollback.
+- **Consistency**: The database transitions from one valid state satisfying all schema constraints, foreign keys, and triggers to another valid state.
+- **Isolation**: Concurrent transactions execute without cross-contamination.
+- **Durability**: Once a transaction commits, its modifications survive crashes and power losses. Ensured via redo logs flushed to disk (fsync).
+
+## Topic: Transaction Isolation Levels & Concurrency Anomalies
+- **Anomalies**:
+  - **Dirty Read**: Transaction reads uncommitted data written by a concurrent transaction.
+  - **Non-Repeatable Read**: Transaction reads the same row twice and obtains different values because a concurrent transaction modified and committed it.
+  - **Phantom Read**: Transaction re-executes a range query and discovers additional rows inserted and committed by a concurrent transaction.
+  - **Serialization Anomaly (Write Skew)**: Concurrent transactions read overlapping data and make disjoint writes violating a global constraint.
+- **Isolation Levels (ANSI SQL)**:
+  1. **Read Uncommitted**: Suffers from Dirty Reads, Non-Repeatable Reads, Phantoms.
+  2. **Read Committed**: Prevents Dirty Reads using short read locks or snapshot reads. Suffers from Non-Repeatable Reads and Phantoms. Default in PostgreSQL, Oracle, SQL Server.
+  3. **Repeatable Read**: Prevents Dirty Reads and Non-Repeatable Reads. In MySQL InnoDB, Multi-Version Concurrency Control (MVCC) and Next-Key Locking also prevent phantom reads.
+  4. **Serializable**: Full isolation mimicking serial execution. Highest overhead; implemented via Two-Phase Locking (2PL) or Serializable Snapshot Isolation (SSI).
+
+## Topic: Normalization (1NF, 2NF, 3NF, BCNF)
+- **Objective**: Eliminate data redundancy and prevent insertion, update, and deletion anomalies.
+- **First Normal Form (1NF)**: All column values must be atomic (indivisible). No repeating groups or array values in single cells. Each table must have a primary key.
+- **Second Normal Form (2NF)**: Must satisfy 1NF, and no non-prime attribute may depend on a proper subset of any candidate key (eliminating partial functional dependencies). Only relevant for composite primary keys.
+- **Third Normal Form (3NF)**: Must satisfy 2NF, and no non-prime attribute may depend on another non-prime attribute (eliminating transitive dependencies: $X \to Y$ and $Y \to Z$).
+- **Boyce-Codd Normal Form (BCNF)**: Stricter version of 3NF where for every non-trivial functional dependency $X \to Y$, determinant $X$ must be a superkey.
+- **Denormalization Trade-offs**: In read-heavy OLAP systems or distributed data stores, selective denormalization avoids costly multi-table joins at the expense of storage and write complexity.
+
+## Topic: Storage Engines: B+ Trees vs LSM Trees
+- **B+ Tree (InnoDB, Postgres)**: Balanced tree with all data records located in leaf nodes and internal nodes holding routing keys. Leaf nodes linked as doubly-linked lists. Optimized for read-heavy workloads and range queries ($O(\log N)$ point reads). Higher random write overhead due to disk page splits.
+- **Log-Structured Merge Tree (LSM Tree - Cassandra, RocksDB)**: Writes append to an in-memory MemTable and Write-Ahead Log (WAL), then flush sequentially as immutable SSTables to disk. Background compaction merges SSTables. Optimized for high-throughput write-heavy workloads at the expense of read amplification.

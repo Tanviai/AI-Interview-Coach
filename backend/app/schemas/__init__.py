@@ -15,6 +15,15 @@ from app.schemas.resume import (
     JobMatchIn,
     JobMatchOut
 )
+from app.schemas.interview import (
+    InterviewStart,
+    InterviewStartOut,
+    AnswerIn,
+    AnswerOut,
+    InterviewSessionOut,
+    InterviewHistoryOut,
+    InterviewReportOut
+)
 
 __all__ = [
     "Token",
@@ -29,5 +38,12 @@ __all__ = [
     "ATSAnalysisResult",
     "ResumeOut",
     "JobMatchIn",
-    "JobMatchOut"
+    "JobMatchOut",
+    "InterviewStart",
+    "InterviewStartOut",
+    "AnswerIn",
+    "AnswerOut",
+    "InterviewSessionOut",
+    "InterviewHistoryOut",
+    "InterviewReportOut"
 ]

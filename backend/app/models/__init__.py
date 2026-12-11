@@ -4,6 +4,10 @@ from app.models.resume import Resume
 from app.models.interview import Interview, InterviewQuestion
 from app.models.mentor import MentorChat
 from app.models.gamification import UserAchievement
+from app.models.coding import CodingSubmission
+
+# Alias for compatibility with user requirements
+MentorMessage = MentorChat
 
 # Export Base and all models
 __all__ = [
@@ -14,5 +18,7 @@ __all__ = [
     "Interview",
     "InterviewQuestion",
     "MentorChat",
-    "UserAchievement"
+    "MentorMessage",
+    "UserAchievement",
+    "CodingSubmission"
 ]

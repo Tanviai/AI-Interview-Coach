@@ -23,3 +23,8 @@ Thumbs.db
 
 # Resume uploads
 uploads/
+backend/uploads/
+.venv/
+venv/
+backend/data/chroma_db/
+

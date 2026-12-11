@@ -30,8 +30,21 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+import os
+from fastapi.staticfiles import StaticFiles
+
+# Ensure uploads directory structure exists
+UPLOAD_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "uploads")
+RECORDINGS_DIR = os.path.join(UPLOAD_DIR, "recordings")
+QUESTIONS_DIR = os.path.join(UPLOAD_DIR, "questions")
+os.makedirs(RECORDINGS_DIR, exist_ok=True)
+os.makedirs(QUESTIONS_DIR, exist_ok=True)
+
 # Register v1 router
 app.include_router(api_router, prefix="/api/v1")
+
+# Mount public TTS question audio only; candidate recordings are strictly owner-gated via /api/v1/interview/question/{id}/recording/media
+app.mount("/uploads/questions", StaticFiles(directory=QUESTIONS_DIR), name="question_audio")
 
 # CORS configuration
 app.add_middleware(
